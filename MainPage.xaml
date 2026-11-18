@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Name="RootPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mini_HelpDesk.MainPage"
+             Title="Mini HelpDesk"
+             BackgroundColor="#FFFFFF">
+    <Grid x:Name="LayoutGrid"
+          Padding="20"
+          ColumnSpacing="0"
+          RowSpacing="14"
+          ColumnDefinitions="*"
+          RowDefinitions="Auto,*">
+        <ScrollView x:Name="FormPane" Grid.Row="0" Grid.Column="0">
+            <VerticalStackLayout Padding="0,0,20,0" Spacing="9">
+                <Label Text="Nowe zgłoszenie"
+                       Margin="0,0,0,2"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D" />
+
+                <Label Text="Nazwa" FontSize="13" FontAttributes="Bold" TextColor="#172B4D" />
+                <Border Padding="10,0" Stroke="#B8CAE8" StrokeShape="RoundRectangle 9" BackgroundColor="White">
+                    <Entry Text="{Binding Name}"
+                           Placeholder="Np. Awaria drukarki"
+                           ReturnType="Next"
+                           BackgroundColor="Transparent"
+                           TextColor="#172B4D"
+                           PlaceholderColor="#7A879B" />
+                </Border>
+                <Label Text="{Binding NameError}"
+                       TextColor="#B42318"
+                       FontSize="12"
+                       MinimumHeightRequest="16" />
+
+                <Label Text="Opis" FontSize="13" FontAttributes="Bold" TextColor="#172B4D" />
+                <Border Padding="9,7" Stroke="#B8CAE8" StrokeShape="RoundRectangle 9" BackgroundColor="White">
+                    <Editor Text="{Binding Description}"
+                            Placeholder="Opisz problem..."
+                            AutoSize="TextChanges"
+                            HeightRequest="82"
+                            BackgroundColor="Transparent"
+                            TextColor="#172B4D"
+                            PlaceholderColor="#7A879B" />
+                </Border>
+                <Label Text="{Binding DescriptionError}"
+                       TextColor="#B42318"
+                       FontSize="12"
+                       MinimumHeightRequest="16" />
+
+                <Label Text="Priorytet" FontSize="13" FontAttributes="Bold" TextColor="#172B4D" />
+                <Border Padding="10,0" Stroke="#B8CAE8" StrokeShape="RoundRectangle 9" BackgroundColor="White">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Picker Title="Wybierz priorytet"
+                                ItemsSource="{Binding Priorities}"
+                                SelectedItem="{Binding SelectedPriority}"
+                                BackgroundColor="Transparent"
+                                TextColor="#172B4D"
+                                TitleColor="#52627A" />
+                        <Label Grid.Column="1"
+                               Text="⌄"
+                               FontSize="20"
+                               TextColor="#172B4D"
+                               VerticalOptions="Center"
+                               InputTransparent="True" />
+                    </Grid>
+                </Border>
+                <Label Text="{Binding PriorityError}"
+                       TextColor="#B42318"
+                       FontSize="12"
+                       MinimumHeightRequest="16" />
+
+                <Button Text="{Binding SaveButtonText}"
+                        Command="{Binding SaveCommand}"
+                        HorizontalOptions="Start"
+                        MinimumWidthRequest="148"
+                        MinimumHeightRequest="42"
+                        BackgroundColor="#2457C5"
+                        TextColor="White"
+                        FontAttributes="Bold" />
+                <Button Text="Anuluj edycję"
+                        Command="{Binding CancelEditCommand}"
+                        IsVisible="{Binding IsEditing}"
+                        HorizontalOptions="Start"
+                        MinimumHeightRequest="40"
+                        BackgroundColor="White"
+                        BorderColor="#B8CAE8"
+                        BorderWidth="1"
+                        TextColor="#174EA6" />
+
+                <Border Padding="12"
+                        Margin="0,4,0,0"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 8"
+                        BackgroundColor="White">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="{Binding TotalCount, StringFormat='Wszystkie: {0}'}"
+                               FontSize="12" TextColor="#52627A" />
+                        <Label Text="{Binding OpenCount, StringFormat='Niezakończone: {0}'}"
+                               FontSize="12" TextColor="#52627A" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Button Text="Uruchom testy MSTest"
+                        Command="{Binding RunTestsCommand}"
+                        HorizontalOptions="Start"
+                        MinimumHeightRequest="38"
+                        BackgroundColor="White"
+                        BorderColor="#B8CAE8"
+                        BorderWidth="1"
+                        TextColor="#174EA6" />
+                <Label Text="{Binding TestRunnerResult}"
+                       TextColor="#52627A"
+                       FontSize="12" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid x:Name="TicketsPane"
+              Grid.Row="1"
+              Grid.Column="0"
+              RowDefinitions="Auto,*"
+              Padding="20,0,0,0"
+              RowSpacing="12">
+            <Label Text="Lista zgłoszeń"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#172B4D" />
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Tickets}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Brak zgłoszeń. Dodaj pierwsze zgłoszenie w formularzu."
+                           Padding="12"
+                           TextColor="#52627A" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,10"
+                                Padding="10"
+                                Stroke="#D5E0F0"
+                                StrokeShape="RoundRectangle 9"
+                                BackgroundColor="White">
+                            <VerticalStackLayout Spacing="7">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#172B4D"
+                                           VerticalOptions="Center" />
+                                    <Border Grid.Column="1"
+                                            Padding="8,3"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 5"
+                                            BackgroundColor="#E8F0FF">
+                                        <Label Text="{Binding StatusText}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#174EA6" />
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding Description}"
+                                       FontSize="12"
+                                       TextColor="#52627A" />
+                                <Label Text="{Binding Priority, StringFormat='Priorytet: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#52627A" />
+                                <HorizontalStackLayout Spacing="6">
+                                    <Button Text="Zmień status"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ChangeStatusCommand}"
+                                            CommandParameter="{Binding .}"
+                                            MinimumHeightRequest="34"
+                                            Padding="10,5"
+                                            FontSize="12"
+                                            BackgroundColor="White"
+                                            BorderColor="#B8CAE8"
+                                            BorderWidth="1"
+                                            TextColor="#174EA6" />
+                                    <Button Text="Edytuj"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditTicketCommand}"
+                                            CommandParameter="{Binding .}"
+                                            MinimumHeightRequest="34"
+                                            Padding="10,5"
+                                            FontSize="12"
+                                            BackgroundColor="White"
+                                            BorderColor="#B8CAE8"
+                                            BorderWidth="1"
+                                            TextColor="#174EA6" />
+                                    <Button Text="Usuń"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteTicketCommand}"
+                                        CommandParameter="{Binding .}"
+                                            MinimumHeightRequest="34"
+                                            Padding="10,5"
+                                            FontSize="12"
+                                            BackgroundColor="White"
+                                            BorderColor="#F2B8B5"
+                                            BorderWidth="1"
+                                            TextColor="#B42318" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
